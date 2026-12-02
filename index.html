@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Service | Controle do nível de serviço mensal</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" type="image/png" href="logo-montreal2.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="wrap">
+        <header>
+            <div>
+                <div class="eyebrow">PC SERVICE TECNOLOGIA LTDA.</div>
+                <h1 class="title">Controle do Nível de Serviço Mensal</h1>
+                <div class="sub">Painel executivo de demanda, status operacional, prioridades e experiência do usuário.<br><span id="period">Competência:</span></div>
+            </div>
+            <div class="headright">
+                <img src="logo pc.png" alt="Logo PC-Service Montreal" height= 150px width= 250px >
+                <div class="head-actions" style="margin-top: 10px;">
+                    <button class="theme-btn" id="themeToggle" type="button">🌙 Modo Escuro</button>
+                    <button class="theme-btn" id="generatePdf" type="button">📄 Gerar PDF</button>
+                </div>
+
+             <div class="filter">
+
+                <div style="margin-top: 4px;">
+                    <label for="csvFile" class="theme-btn" id="fileBtnLabel" style="display: inline-block; text-align: center; cursor: pointer; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                        📁 Selecionar Ficheiro CSV
+                    </label>
+                    <input type="file" id="csvFile" accept=".csv" style="display: none;">
+                </div>
+            </div>
+
+
+                </div>
+        </header>
+
+        <section class="filters" aria-label="Filtros do dashboard">
+            <div class="filter">
+                <label for="locFilter">Localidade</label>
+                <select id="locFilter">
+                    <option value="__all">Todas as localidades</option>
+                </select>
+            </div>
+            <div class="filter">
+                <label for="metricFilter">Dimensão analítica</label>
+                <select id="metricFilter">
+                    <option value="total">Chamados registrados</option>
+                    <option value="alta">Prioridade alta</option>
+                    <option value="media">Prioridade média</option>
+                    <option value="baixa">Prioridade baixa</option>
+                    <option value="pendente">Status: pendente</option>
+                    <option value="atendimento">Status: em atendimento</option>
+                    <option value="solucionado">Status: solucionado</option>
+                    <option value="fechado">Status: fechado</option>
+                    <option value="requisicoes">Requisições</option>
+                    <option value="incidentes">Incidentes</option>
+                    <option value="pesquisas">Pesquisas de satisfação</option>
+                    <option value="satisfacao">Média de satisfação</option>
+                    <option value="direto">Origem: direto</option>
+                    <option value="email">Origem: e-mail</option>
+                    <option value="telefone">Origem: telefone</option>
+                    <option value="helpdesk">Origem: helpdesk</option>
+                </select>
+            </div>
+            <button class="btn" id="clearBtn" type="button">↺ Limpar filtros</button>
+
+
+        </section>
+
+        <section class="rankings-grid">
+            <div class="chartcard" id="boxRankLoc"></div>
+            <div class="chartcard" id="boxRankTech"></div>
+        </section>
+
+        <section class="executive-summary">
+            <div class="sectionhead">
+                <div>
+                   <h2>Resumo Executivo <span id="mesIndicador" style="font-size: 14px; font-weight: normal; color: var(--slate); margin-left: 10px;"></span></h2>
+                    <div class="sectionnote">Todos os indicadores, gráficos, insights e ranking acompanham os filtros ativos.</div>
+                </div>
+            </div>
+
+            <section class="kpis" id="kpis"></section>
+
+            <section class="grid2">
+                <div class="chartcard">
+                    <h3 class="chart-title" id="barTitle">Chamados por localidade</h3>
+                    <div class="chart-sub" id="barSub">Comparativo ordenado · maiores valores primeiro · escala iniciada em zero</div>
+                    <div id="bars" class="bars"></div>
+                    <div class="zero-note">Escala linear iniciada em zero. Exibidas as 10 localidades de maior valor; o ranking completo está abaixo.</div>
+                </div>
+                <div class="chartcard">
+                    <h3 class="chart-title">Composição por prioridade</h3>
+                    <div class="chart-sub">Participação no volume filtrado de chamados registrados.</div>
+                    <div id="donutArea"></div>
+                </div>
+            </section>
+
+            <section class="insights" id="insights"></section>
+        </section>
+
+        <section class="tablecard locality-ranking">
+            <div class="tabletop">
+                <div>
+                    <h2 class="h2">Ranking de localidades</h2>
+                    <div class="sectionnote">Tabela completa, ordenada pela dimensão selecionada. Participação calculada dentro do filtro atual.</div>
+                </div>
+                <div class="pill" style="color:var(--navy);border-color:var(--line)" id="countPill">0 localidades</div>
+            </div>
+            <div class="tablewrap" id="tableWrap"></div>
+        </section>
+
+        <section class="tablecard">
+            <div class="tabletop">
+                <div>
+                    <h2 class="h2">Ranking de técnicos</h2>
+                    <div class="sectionnote">Tabela completa com todos os técnicos, ordenada pelo volume total ou prioridade (Alta, Média, Baixa).</div>
+                </div>
+                <div class="pill" style="color:var(--navy);border-color:var(--line)" id="countPillTech">0 técnicos</div>
+            </div>
+            <div class="tablewrap" id="tableWrapTech"></div>
+        </section>
+
+        <div class="note">
+            <div class="glossary-box">
+            <h4><span style="font-size: 16px;">📖</span> Glossário de Indicadores</h4>
+            <div class="glossary-grid">
+                <div class="g-item">
+                    <strong>Incidente:</strong> Interrupção não planejada ou redução da qualidade de um serviço de Informática (ex: sistema inoperante, equipamento com defeito).
+                </div>
+                <div class="g-item">
+                    <strong>Requisição:</strong> Pedido formal de um utilizador para o fornecimento de um serviço, informação ou acesso (ex: criação de credenciais, instalação de software).
+                </div>
+                <div class="g-item">
+                    <strong>Status Operacional:</strong> <i>Pendente</i> (aguarda ação ou terceiros), <i>Em Atendimento</i> (em tratamento técnico) e <i>Solucionado/Fechado</i> (resolvido e validado).
+                </div>
+                <div class="g-item">
+                    <strong>Índice de Satisfação:</strong> Avaliação de 1 a 5 atribuída pelo utilizador ao encerramento do chamado, refletindo a percepção de qualidade do serviço prestado.
+                </div>
+             </div>
+           </div>
+        </div>
+
+        <footer class="foot">
+            <span>Desenvolvido pela equipe de Informática</span>
+            
+        </footer>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="app.js" defer></script>
+
+</body>
+</html>
